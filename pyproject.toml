@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hexanima-mirror"
+version = "0.1.0"
+description = "Local HuggingFace mirror proxy, catalog rewriter, and resumable SHA-256 pack downloader for HexAnima on-device NPU models."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "zhangzhaia" }]
+keywords = ["hexanima", "huggingface", "mirror", "proxy", "npu", "android"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: Proxy Servers",
+]
+
+[project.scripts]
+hexanima-mirror = "mirror_server:main"
+hexanima-catalog = "build_catalog:main"
+hexanima-download = "dl_pack:main"
+
+[tool.setuptools]
+py-modules = ["mirror_server", "build_catalog", "dl_pack"]
